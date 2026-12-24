@@ -1,0 +1,27 @@
+<p>The sun on our front page isn’t painted. It’s one long thread, pulled straight from point to point. Here’s how it’s made.</p>
+
+<h2>Start with a flower</h2>
+<p>There’s a curve that mathematicians call a rose. As you turn around a centre, your distance from it swells and shrinks, over and over, and each swell draws a petal. One number, <i>n</i>, decides how many petals you get. If <i>n</i> is odd, you get that many. If it’s even, you get twice as many.</p>
+
+<h2>Then stop following it</h2>
+<p>In 1987, Peter M. Maurer wrote about a different way to walk around the rose. Don’t follow the curve. Take a big step of <i>d</i> degrees, mark where you land, and join that point to the last one with a straight line. Do that 360 times.</p>
+<p>The straight lines cut across the petals, and a second pattern appears that nobody drew. Try it: the pink line is the rose, and the gold thread is the walk.</p>
+
+<div class="loom">
+<canvas id="loom" role="img" aria-label="A Maurer rose that changes with the two sliders below"></canvas>
+<label for="loom-n"><span>Petals, n</span><output id="loom-n-out" for="loom-n">6</output></label>
+<input id="loom-n" type="range" min="2" max="12" value="6">
+<label for="loom-d"><span>Step, d</span><output id="loom-d-out" for="loom-d">71°</output></label>
+<input id="loom-d" type="range" min="1" max="179" value="71">
+<noscript><p>The drawing needs JavaScript.</p></noscript>
+</div>
+
+<p>Move the step by a single degree and you often get a completely different picture.</p>
+
+<h2>Our sun</h2>
+<p>For the logo we use numbers that aren’t whole: <i>n</i> is 99.076524 and the step is 99.0757 degrees. The two are so close that the walk nearly repeats itself, but never does. We take half steps, 720 of them, and draw the thread twice, one degree apart. Then we let the outer half fade into the sky, put the horizon through the middle, and plant a pine in front.</p>
+<p>The slider on the <a href="/">front page</a> changes that step by a few hundredths of a degree. That’s enough to unravel it.</p>
+
+<h2>Why we keep using it</h2>
+<p>Partway through Seven Gates, we noticed that the same arithmetic makes odd-metre rhythms: go around a circle in fixed steps, and mark where you land. The picture and the rhythm turned out to be one thing seen two ways.</p>
+<p>So on this site, every song has its own rose. <a href="/songs/">Go and find them</a>.</p>

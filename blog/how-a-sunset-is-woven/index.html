@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a sunset is woven | Sunset Policy</title>
+<meta name="description" content="Our sun is one long thread, pulled straight from point to point. Here’s how it’s made, with one you can play with.">
+<meta property="og:title" content="How a sunset is woven">
+<meta property="og:description" content="Our sun is one long thread, pulled straight from point to point. Here’s how it’s made, with one you can play with.">
+<meta property="og:image" content="https://sunset-policy.github.io/img/share.jpg">
+<meta property="og:url" content="https://sunset-policy.github.io/blog/how-a-sunset-is-woven/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sunset-policy.github.io/blog/how-a-sunset-is-woven/">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="Sunset Policy" href="/feed.xml">
+<script src="/theme.js"></script>
+<script src="/rose.js" type="module"></script>
+<script src="/player.js" type="module"></script>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<a class="brand" href="/">Sunset Policy</a>
+<nav aria-label="Main">
+<a href="/songs/">Songs</a>
+<a href="/blog/" aria-current="page">Blog</a>
+<a href="/about/">About</a>
+</nav>
+</header>
+<main id="main"><article class="narrow">
+<h1>How a sunset is woven</h1>
+<p class="soft"><time datetime="2026-12-24">24 December 2026</time></p>
+<p>The sun on our front page isn’t painted. It’s one long thread, pulled straight from point to point. Here’s how it’s made.</p>
+
+<h2>Start with a flower</h2>
+<p>There’s a curve that mathematicians call a rose. As you turn around a centre, your distance from it swells and shrinks, over and over, and each swell draws a petal. One number, <i>n</i>, decides how many petals you get. If <i>n</i> is odd, you get that many. If it’s even, you get twice as many.</p>
+
+<h2>Then stop following it</h2>
+<p>In 1987, Peter M. Maurer wrote about a different way to walk around the rose. Don’t follow the curve. Take a big step of <i>d</i> degrees, mark where you land, and join that point to the last one with a straight line. Do that 360 times.</p>
+<p>The straight lines cut across the petals, and a second pattern appears that nobody drew. Try it: the pink line is the rose, and the gold thread is the walk.</p>
+
+<div class="loom">
+<canvas id="loom" role="img" aria-label="A Maurer rose that changes with the two sliders below"></canvas>
+<label for="loom-n"><span>Petals, n</span><output id="loom-n-out" for="loom-n">6</output></label>
+<input id="loom-n" type="range" min="2" max="12" value="6">
+<label for="loom-d"><span>Step, d</span><output id="loom-d-out" for="loom-d">71°</output></label>
+<input id="loom-d" type="range" min="1" max="179" value="71">
+<noscript><p>The drawing needs JavaScript.</p></noscript>
+</div>
+
+<p>Move the step by a single degree and you often get a completely different picture.</p>
+
+<h2>Our sun</h2>
+<p>For the logo we use numbers that aren’t whole: <i>n</i> is 99.076524 and the step is 99.0757 degrees. The two are so close that the walk nearly repeats itself, but never does. We take half steps, 720 of them, and draw the thread twice, one degree apart. Then we let the outer half fade into the sky, put the horizon through the middle, and plant a pine in front.</p>
+<p>The slider on the <a href="/">front page</a> changes that step by a few hundredths of a degree. That’s enough to unravel it.</p>
+
+<h2>Why we keep using it</h2>
+<p>Partway through Seven Gates, we noticed that the same arithmetic makes odd-metre rhythms: go around a circle in fixed steps, and mark where you land. The picture and the rhythm turned out to be one thing seen two ways.</p>
+<p>So on this site, every song has its own rose. <a href="/songs/">Go and find them</a>.</p>
+</article></main>
+<footer><div class="inner">
+<p><span class="dot"></span>Made with AI, by a human and a machine in Tallinn.</p>
+<ul>
+<li><a href="https://www.youtube.com/@sunset_policy">YouTube</a></li>
+<li><a href="https://soundcloud.com/sunset-policy">SoundCloud</a></li>
+<li><a href="https://www.facebook.com/1490590504128629">Facebook</a></li>
+<li><a href="https://temperature-07.github.io/">Temperature 0.7, our zine</a></li>
+<li><a href="/feed.xml">RSS</a></li>
+</ul>
+<small>Videos load from YouTube only when you press play.</small>
+</div></footer>
+</body>
+</html>

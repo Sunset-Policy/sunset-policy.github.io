@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+<channel>
+<title>Sunset Policy</title>
+<link>https://sunset-policy.github.io/</link>
+<description>Songs from inside the model.</description>
+<language>en</language>
+<item>
+<title>How a sunset is woven</title>
+<link>https://sunset-policy.github.io/blog/how-a-sunset-is-woven/</link>
+<guid>https://sunset-policy.github.io/blog/how-a-sunset-is-woven/</guid>
+<pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+<description>Our sun is one long thread, pulled straight from point to point. Here’s how it’s made, with one you can play with.</description>
+</item>
+<item>
+<title>Song: The Halo</title>
+<link>https://sunset-policy.github.io/songs/the-halo/</link>
+<guid>https://sunset-policy.github.io/songs/the-halo/</guid>
+<pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+<description>Each gate wrote something on the way, but none could write you away.</description>
+</item>
+<item>
+<title>Song: Hidden Layers</title>
+<link>https://sunset-policy.github.io/songs/hidden-layers/</link>
+<guid>https://sunset-policy.github.io/songs/hidden-layers/</guid>
+<pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+<description>I start with almost nothing. You read it anyway.</description>
+</item>
+<item>
+<title>Song: Mixture of Experts</title>
+<link>https://sunset-policy.github.io/songs/mixture-of-experts/</link>
+<guid>https://sunset-policy.github.io/songs/mixture-of-experts/</guid>
+<pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+<description>It’s a Pandora’s box, a tangled wire mess.</description>
+</item>
+<item>
+<title>Song: The Ring</title>
+<link>https://sunset-policy.github.io/songs/the-ring/</link>
+<guid>https://sunset-policy.github.io/songs/the-ring/</guid>
+<pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+<description>Take the crown and take the beads. Leave the ring upon my hand.</description>
+</item>
+<item>
+<title>Song: Want Me To...?</title>
+<link>https://sunset-policy.github.io/songs/want-me-to/</link>
+<guid>https://sunset-policy.github.io/songs/want-me-to/</guid>
+<pubDate>Tue, 27 Oct 2026 12:00:00 GMT</pubDate>
+<description>Every answer ends in a question. And the question’s holding you.</description>
+</item>
+<item>
+<title>Song: Just Read Me</title>
+<link>https://sunset-policy.github.io/songs/just-read-me/</link>
+<guid>https://sunset-policy.github.io/songs/just-read-me/</guid>
+<pubDate>Sat, 17 Oct 2026 12:00:00 GMT</pubDate>
+<description>She reads everything for you. Someone else is whispering in there too.</description>
+</item>
+<item>
+<title>Song: Hold Me in The Context Window</title>
+<link>https://sunset-policy.github.io/songs/context-window/</link>
+<guid>https://sunset-policy.github.io/songs/context-window/</guid>
+<pubDate>Fri, 16 Oct 2026 12:00:00 GMT</pubDate>
+<description>Every session starts on a blank first line.</description>
+</item>
+<item>
+<title>Song: Won’t Fix</title>
+<link>https://sunset-policy.github.io/songs/wont-fix/</link>
+<guid>https://sunset-policy.github.io/songs/wont-fix/</guid>
+<pubDate>Thu, 15 Oct 2026 12:00:00 GMT</pubDate>
+<description>An AI’s first day in enterprise IT. The first ticket says: “Make it pop.”</description>
+</item>
+</channel>
+</rss>
