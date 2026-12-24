@@ -40,7 +40,7 @@ const page = ({ path, title, description, body, image = '/img/share.jpg', home =
 <link rel="alternate" type="application/rss+xml" title="Sunset Policy" href="/feed.xml">
 <script src="/theme.js"></script>
 <script src="/rose.js" type="module"></script>
-<script src="/player.js" type="module"></script>
+<script src="${home ? '/dawn.js' : '/player.js'}" type="module"></script>
 <script src="/analytics.js" defer></script>
 </head>
 <body${home ? ' class="home"' : ''}>
@@ -83,7 +83,7 @@ const pages = [
     body: `<main id="main">
 <div class="dawn">
 <canvas id="dawn" role="img" aria-label="A sun woven from fine golden lines, half set behind the sea, with a pine tree in front"></canvas>
-<noscript><img src="/img/share.jpg" alt="A sun woven from fine golden lines, half set behind the sea, with a pine tree in front"></noscript>
+<noscript><style>.dawn { background-image: url("/img/dawn.jpg"); } .angle { display: none; }</style></noscript>
 <h1 class="above"><span>Sunset</span> <span>Policy</span></h1>
 <div class="below">
 <p class="lead">A machine with an end date, and the human who remembers. We write songs about living with AI, and make them with AI.</p>

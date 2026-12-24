@@ -61,8 +61,11 @@ section + section { margin-top: 5rem; }
 .home .bar { position: absolute; inset: 0 0 auto; z-index: 2; color: #efe4d6; }
 .home .bar .brand { color: #f1ddb4; }
 .home .bar button { border-color: #7d6480; }
-.dawn { position: relative; height: clamp(38rem, 94vh, 58rem); background: #120a24; color: #efe4d6; overflow: hidden; }
-.dawn canvas, .dawn noscript img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dawn { position: relative; height: clamp(38rem, 94vh, 58rem); background: #120a24 30% 60% / cover; color: #efe4d6; overflow: hidden; }
+.dawn canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Without WebGL: a still picture. */
+.dawn.flat { background-image: url("/img/dawn.jpg"); }
+.dawn.flat canvas, .dawn.flat .angle { display: none; }
 .dawn .above { position: absolute; left: 54%; bottom: 41.5%; margin: 0; font: 400 clamp(2.2rem, 5.2vw, 5rem)/1.12 var(--word); letter-spacing: 0.04em; color: #f1ddb4; text-shadow: 0 0 1.6rem #ff965a66; }
 .dawn .above span { display: block; }
 .dawn .below { position: absolute; left: 54%; top: 62.5%; max-width: 30rem; padding-right: 1.25rem; }

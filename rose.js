@@ -1,7 +1,6 @@
 // Maurer roses: walk along r = sin(n·θ) in steps of d degrees and join the points.
 const DEG = Math.PI / 180, TAU = 2 * Math.PI;
 const GOLD = '#f2a93b', PALE = '#f5be55';
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function trace(g, n, d, R, { steps = 360, half = false, off = 0, squash = 1, radius } = {}) {
   g.beginPath();
@@ -80,85 +79,6 @@ function drawEmblem(canvas) {
   EMBLEMS[canvas.dataset.rose](g, R * (canvas.dataset.rose === 'hidden-layers' ? 0.92 : 1));
 }
 
-// Numbers from the logo.
-const DAWN = { n: 99.076524, d: 99.0757, core: 0.38, rays: 0.3 };
-
-function dawn(canvas) {
-  const slider = document.querySelector('#angle'), out = document.querySelector('#angle-out');
-  const pine = new Image();
-  let sky, view, woven = still ? 1 : 0, start;
-
-  const layout = () => {
-    view = fit(canvas);
-    const { width: w, height: h } = view, wide = w >= 800;
-    view.cx = wide ? w * 0.3 : w / 2; view.hy = Math.round(h * (wide ? 0.6 : 0.46));
-    view.sun = Math.min(wide ? w * 0.22 : w * 0.38, view.hy * (wide ? 0.68 : 0.72));
-    sky = Object.assign(document.createElement('canvas'), { width: canvas.width, height: canvas.height });
-    const g = sky.getContext('2d'); g.scale(canvas.width / w, canvas.width / w);
-    const air = g.createLinearGradient(0, 0, 0, view.hy);
-    for (const [at, c] of [[0, '#120a24'], [0.55, '#1e1236'], [0.9, '#5a2a55'], [1, '#c8665e']]) air.addColorStop(at, c);
-    g.fillStyle = air; g.fillRect(0, 0, w, view.hy);
-    let seed = 0x2f6b;
-    const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
-    g.fillStyle = '#fff3dc';
-    for (let i = 0; i < (w * view.hy) / 5500; i++) {
-      const x = rnd() * w, y = rnd() * rnd() * view.hy * 0.85, size = 0.4 + rnd() ** 3 * 1.2;
-      g.globalAlpha = (0.35 + 0.6 * rnd()) * (1 - y / view.hy); g.beginPath(); g.arc(x, y, size, 0, TAU); g.fill();
-    }
-    g.globalAlpha = 1;
-    const glow = g.createRadialGradient(view.cx, view.hy, 0, view.cx, view.hy, view.sun * 1.45);
-    for (const [at, c] of [[0, '#ffd08a8c'], [0.5, '#ff8a3d2e'], [1, '#ff8a3d00']]) glow.addColorStop(at, c);
-    g.fillStyle = glow; g.fillRect(0, 0, w, view.hy);
-  };
-
-  const paint = () => {
-    const { g, width: w, height: h, cx, hy, sun } = view, R = sun / DAWN.core, d = Number(slider.value);
-    g.globalAlpha = 1; g.clearRect(0, 0, w, h); g.drawImage(sky, 0, 0, w, h);
-    g.save(); g.beginPath(); g.rect(0, 0, w, hy); g.clip(); g.translate(cx, hy);
-    for (const off of [0, 1]) {
-      const [r, gr, b] = off ? [245, 190, 85] : [242, 169, 59];
-      const ink = g.createRadialGradient(0, 0, 0, 0, 0, R);
-      for (const [at, a] of [[0, 1], [DAWN.core, 1], [DAWN.core + 0.05, DAWN.rays], [1, 0]]) ink.addColorStop(at, `rgba(${r},${gr},${b},${a})`);
-      trace(g, DAWN.n, d, R * (1 + off / 50), { half: true, off, steps: Math.round(720 * woven) });
-      if (!off) line(g, ink, Math.max(2.5, sun / 95), 0.1);
-      line(g, ink, Math.max(0.55, sun / 540), 0.62);
-    }
-    g.restore();
-
-    g.globalAlpha = 1; g.fillStyle = '#120a24'; g.fillRect(0, hy, w, h - hy);
-    const px = canvas.width / w;
-    for (let y = hy + 3; y < h;) {
-      const p = (y - hy) / (h - hy), band = 3.2 * (1 - 0.6 * p), from = hy - (y - hy) / 1.3 - band;
-      if (from < 0) break;
-      g.globalAlpha = 0.5 * (1 - p) ** 0.8;
-      g.drawImage(canvas, 0, from * px, canvas.width, band * px, Math.sin(y * 1.7) * (2 + 9 * p) - 12, y, w + 24, band);
-      y += band + 0.8 + 3.4 * p;
-    }
-    g.globalAlpha = 0.8; g.fillStyle = '#ffc46b'; g.fillRect(0, hy, w, 1.5); g.globalAlpha = 1;
-    if (pine.complete && pine.naturalWidth) {
-      const ph = sun * 1.22, pw = (ph * 28) / 95;
-      g.drawImage(pine, cx + sun * 0.53 - pw / 2, hy - ph, pw, ph + 1);
-    }
-    const wide = w >= 800;
-    g.fillStyle = '#e0261b'; g.beginPath(); g.arc(w - (wide ? 72 : 48), wide ? h - 72 : hy + 72, wide ? 20 : 14, 0, TAU); g.fill();
-    out.textContent = `${d.toFixed(4)}°`;
-  };
-
-  const weave = now => {
-    start ??= now;
-    woven = Math.min(1, (now - start) / 5000); woven = woven < 1 ? woven * (2 - woven) : 1;
-    paint();
-    if (now - start < 5000) requestAnimationFrame(weave);
-  };
-  slider.addEventListener('input', () => { start = -Infinity; woven = 1; paint(); });
-  document.querySelector('#angle-reset').addEventListener('click', () => { slider.value = DAWN.d; start = undefined; still ? paint() : requestAnimationFrame(weave); });
-  pine.onload = paint;
-  layout();
-  pine.src = '/img/pine.png';
-  still ? paint() : requestAnimationFrame(weave);
-  return () => { layout(); paint(); };
-}
-
 function loom(canvas) {
   const n = document.querySelector('#loom-n'), d = document.querySelector('#loom-d');
   const paint = () => {
@@ -176,6 +96,7 @@ function loom(canvas) {
 
 const redraw = [];
 for (const canvas of document.querySelectorAll('canvas[data-rose]')) { drawEmblem(canvas); redraw.push(() => drawEmblem(canvas)); }
-for (const [id, start] of [['#dawn', dawn], ['#loom', loom]]) { const canvas = document.querySelector(id); if (canvas) redraw.push(start(canvas)); }
+const knots = document.querySelector('#loom');
+if (knots) redraw.push(loom(knots));
 let width = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; for (const f of redraw) f(); } }); // phones resize the height while scrolling
