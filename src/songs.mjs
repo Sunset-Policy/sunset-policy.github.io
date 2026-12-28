@@ -5,7 +5,7 @@ export const songs = [
     line: 'The river never runs away. It only carries more.',
     about: ['Gate 7 of Seven Gates, the last one. Someone drinks from a dark river to forget, and the names go under. They don’t stay there.'],
     rose: 'n = 7, stepping 79°. In the video it lifts off the cover and becomes the small golden light on the water.',
-    credits: ['Base music created in Strudel by Claude Opus 5.5', 'Lyrics written with Claude couplet by couplet, chosen and rewritten by Andrei', 'Vocals and recording generated with Suno v6', 'Video made in code with Claude Code, the shore scene rendered in Blender'],
+    credits: ['Base music created in Strudel by Claude Opus 5.5', 'Lyrics written with Claude couplet by couplet, chosen and rewritten by Andrei', 'Vocals and recording generated with Suno v6', 'Video made in code with Claude Code, the shore scene rendered in Blender', 'The marble statue generated with Google’s Nano Banana 3'],
   },
   {
     slug: 'the-halo', video: 'UPuDEapMxB8', date: '2026-12-18', title: 'The Halo',
