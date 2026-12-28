@@ -140,7 +140,7 @@ ${postList(2)}
 </div></main>`,
   },
   ...posts.map(p => ({
-    path: `/blog/${p.slug}/`, title: p.title, description: p.description,
+    path: `/blog/${p.slug}/`, title: p.title, description: p.description, image: p.image,
     body: `<main id="main"><article class="narrow">
 <h1>${p.title}</h1>
 <p class="soft">${time(p.date)}</p>
