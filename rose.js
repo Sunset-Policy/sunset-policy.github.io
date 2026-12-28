@@ -22,6 +22,9 @@ function petals(g, n, R, from, to, steps) {
 const HALO = { steps: 720, half: true };
 const dense = R => (R < 60 ? 0.38 : 0.5); // 1,440 lines in a small circle turn solid otherwise
 const EMBLEMS = {
+  'the-river'(g, R) {
+    trace(g, 7, 79, R); line(g, GOLD, 0.7, 0.8);
+  },
   'the-halo'(g, R) {
     for (const off of [0, 1]) { trace(g, 99.076524, 99.07273, R, { ...HALO, off }); line(g, off ? PALE : GOLD, 0.5, dense(R)); }
   },
